@@ -1,6 +1,6 @@
 # DataPilot V3.1B — B4B Final Review and Release Gate
 
-**Status:** release candidate; **local acceptance and Git push pending**. This file describes the local execution evidence provided through B4A and the known limitations; it is **not** an independent audit of the original Olist raw data.
+**Status:** V3.1B experimental development branch pushed at baseline commit `bad9d6f` (2026-11-29); local acceptance: **654 pytest passed, 48 subtests passed**. This file describes the local execution evidence provided through B4A and the known limitations; it is **not** an independent audit of the original Olist raw data.
 
 ## 1. Scope and invariants
 
@@ -58,11 +58,11 @@ Expected after the B4B patch: **654 passed, 48 subtests passed**, if the prior 6
 
 The previously generated B3A/B3B/B3C/B4A report files and candidate models should **not** be regenerated or overwritten after these cosmetic fixture changes. Confirm the hash-locked B3B selection and B3C records remain available and unchanged.
 
-## 6. Git release safety
+## 6. Git and artifact state (updated after B4B)
 
-Only stage reviewed V3.1B sources/docs/tests by **explicit path**. `reports/` and candidate `.joblib` files are ignored; `models/delivery_risk_v31b_b3a_manifest.json` and historical `.bak`/temporary files may be untracked, so do **not** use `git add .` or `git add -A`.
+The V3.1B development branch was pushed to GitHub as `feat/v3.1b-model-diagnostics`, reaching commit `bad9d6f` after five V3.1B development commits. The user's post-push `git status -sb` showed the local branch tracking the remote at that commit, with only historical backups and a generated model manifest untracked. **This is not a merge into the default branch or a new V3.0.0 release.** A later B5 documentation-only commit may advance the development branch.
 
-First commit any uncommitted B4A source/test/docs; then commit the B4B source change, regression tests and review doc. Review `git diff --cached --stat`, run the full tests, and push the development branch only after confirming the target remote. V3.0.0 remains untouched. V3.1B is a documented experimental release candidate, not an upgrade of deployed inference.
+Stage reviewed sources/docs/tests by **explicit path**. `reports/` and candidate `.joblib` files are ignored; `models/delivery_risk_v31b_b3a_manifest.json` and historical `.bak`/temporary files are local and may be untracked. Do **not** use `git add .` or `git add -A`. Candidate artifacts, original CSVs, private `.env` and full local reports are not published. The V3.0.0 serving model and metadata remain unchanged.
 
 ## 7. V3.1B deliverable claims (for README / interview)
 
