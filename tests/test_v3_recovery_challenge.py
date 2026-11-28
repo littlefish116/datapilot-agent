@@ -68,7 +68,7 @@ def test_windows_crlf_ok(tmp_path):
     copy_frozen(tmp_path)
     for rel in FROZEN_SHA256:
         path = tmp_path / rel
-        path.write_bytes(path.read_bytes().replace(b"\n", b"\r\n"))
+        path.write_bytes(path.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
     assert len(load_challenge_suite(tmp_path)[0]) == 9
 
 

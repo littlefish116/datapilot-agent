@@ -7,6 +7,7 @@ original run. Its purpose is to independently *verify* documented human mappings
 from __future__ import annotations
 
 import argparse
+import hashlib
 from datetime import datetime, timezone
 import json
 import math
@@ -20,6 +21,18 @@ DEFAULT_REVIEW = ROOT / 'benchmarks/v2_holdout_posthoc_review_v1.json'
 DEFAULT_OUT = ROOT / 'reports/agent_eval_v2_posthoc'
 SORT_DESC = {'H02': 'delivered_orders', 'H04': 'payment_amount_brl',
              'H07': 'item_value_brl', 'H08': 'delivered_orders'}
+
+
+def frozen_suite_sha256(path: Path) -> str:
+    """Hash only the historical UTF-8 text suite with canonical LF newlines.
+
+    Original response/Gold/score evidence must remain byte-for-byte verified
+    by holdout.sha256 in _read_verified; never canonicalize that evidence.
+    """
+    data = path.read_bytes()
+    if b"\r" in data.replace(b"\r\n", b""):
+        raise ValueError("冻结题集存在非标准回车字符")
+    return hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
 
 
 def _read_verified(path: Path, sha: str):
@@ -111,7 +124,7 @@ def audit_run(run_dir: Path, review_path: Path = DEFAULT_REVIEW,
     cases = holdout.load_suite(suite_path)
     if review.get('status') != 'posthoc-not-a-frozen-first-attempt-metric':
         raise ValueError('该审计文件没有标记为事后复核')
-    if holdout.sha256(suite_path) != review.get('suite_sha256'):
+    if frozen_suite_sha256(suite_path) != review.get('suite_sha256'):
         raise ValueError('题集哈希变化；禁止用修改后的 Holdout 进行事后审计')
     original = {}
     for name, key in [('run_manifest.json', 'original_manifest_sha256'),

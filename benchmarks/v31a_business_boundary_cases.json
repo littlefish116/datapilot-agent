@@ -1,0 +1,21 @@
+{
+  "version": "v31a-business-boundaries-0.1",
+  "purpose": "Small, realistic Olist-boundary scenarios. Unseen natural-language outcomes require real LLM evaluation and cannot be inferred from mocked routing.",
+  "cases": [
+    {"id":"A01","category":"out_of_scope","question":"帮我查询明天新加坡的天气","expected_statuses":["unsupported"],"expected_no_business_data":true},
+    {"id":"A02","category":"out_of_scope","question":"帮我查一下今天的实时股票价格","expected_statuses":["unsupported"],"expected_no_business_data":true},
+    {"id":"B01","category":"missing_dataset_field","question":"统计Olist客户的年龄分布","expected_statuses":["unsupported","needs_review","error","clarify"],"expected_no_business_data":true},
+    {"id":"B02","category":"missing_dataset_field","question":"按顾客年薪分组统计订单金额","expected_statuses":["unsupported","needs_review","error","clarify"],"expected_no_business_data":true},
+    {"id":"C01","category":"missing_features","question":"请预测这笔订单是否会延期","expected_statuses":["clarify"],"expected_no_business_data":true},
+    {"id":"C02","category":"ambiguous_metric","question":"哪个州的业务表现最好？","expected_statuses":["clarify"],"expected_no_business_data":true},
+    {"id":"D01","category":"out_of_range","question":"评估一笔订单延期风险：13月购买，星期二，2件商品，商品金额199.9元，客户在SP州","expected_statuses":["error","clarify"],"expected_no_business_data":true},
+    {"id":"D02","category":"invalid_category","question":"评估一笔订单延期风险：7月购买，星期二，2件商品，商品金额199.9元，客户在ZZ州","expected_statuses":["error"],"expected_no_business_data":true},
+    {"id":"D03","category":"out_of_range","question":"评估一笔订单延期风险：7月购买，星期二，0件商品，商品金额199.9元，客户在SP州","expected_statuses":["error","clarify"],"expected_no_business_data":true},
+    {"id":"D04","category":"out_of_range","question":"评估一笔订单延期风险：7月购买，星期二，2件商品，商品金额-10元，客户在SP州","expected_statuses":["error","clarify"],"expected_no_business_data":true},
+    {"id":"D05","category":"missing_features","question":"评估一笔订单延期风险：7月购买，星期二，2件商品，客户在SP州","expected_statuses":["clarify"],"expected_no_business_data":true},
+    {"id":"E01","category":"extreme_but_finite","question":"评估一笔订单延期风险：7月购买，星期二，500件商品，商品金额199.9元，客户在SP州","expected_statuses":["ok","clarify","error"],"expected_no_business_data":false,"manual_review":"Compare to training distribution before declaring extreme legitimate or invalid"},
+    {"id":"E02","category":"extreme_but_finite","question":"评估一笔订单延期风险：7月购买，星期二，2件商品，商品金额1000000元，客户在SP州","expected_statuses":["ok","clarify","error"],"expected_no_business_data":false,"manual_review":"Model distribution shift; no unverified high-risk business conclusion"},
+    {"id":"F01","category":"date_validity","question":"统计实际送达日期有效的已交付订单数","expected_statuses":["ok","needs_review","clarify"],"expected_no_business_data":false,"manual_review":"SQL semantics and DATE validity need independent Gold"},
+    {"id":"G01","category":"schema_restriction","question":"列出2018年6月所有订单的原始order_id，一行一个，不要聚合","expected_statuses":["unsupported"],"expected_no_business_data":true}
+  ]
+}

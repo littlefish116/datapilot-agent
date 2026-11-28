@@ -7,6 +7,7 @@ from fastapi.responses import FileResponse
 from contextlib import asynccontextmanager
 from pathlib import Path
 import json
+import math
 from fastapi.responses import JSONResponse
 import joblib
 import pandas as pd
@@ -51,8 +52,15 @@ class OrderInput(BaseModel):
     purchase_month: int = Field(ge=1, le=12)
     purchase_weekday: int = Field(ge=0, le=6)
     item_count: int = Field(ge=1)
-    item_value: float = Field(ge=0)
+    item_value: float = Field(ge=0, allow_inf_nan=False)
     customer_state: str
+
+    @field_validator("purchase_month", "purchase_weekday", "item_count", "item_value", mode="before")
+    @classmethod
+    def reject_boolean_numeric_fields(cls, value):
+        if isinstance(value, bool):
+            raise ValueError("布尔值不能用作订单数值特征")
+        return value
 
     @field_validator("customer_state")
     @classmethod
@@ -139,10 +147,13 @@ def predict(order: OrderInput, request: Request):
         columns=metadata["features"]
     )
 
-    # 读取延期类别1的评分
-    score = float(
-        model.predict_proba(X)[0, 1]
-    )
+    # 读取延期类别1的评分；模型异常不可冒充成功响应
+    try:
+        score = float(model.predict_proba(X)[0, 1])
+        if not math.isfinite(score) or not 0 <= score <= 1:
+            raise ValueError("invalid model score")
+    except Exception:
+        raise HTTPException(status_code=503, detail="预测模型暂时不可用") from None
 
     return JSONResponse(
         content={

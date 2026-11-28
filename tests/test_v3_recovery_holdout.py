@@ -52,7 +52,7 @@ def test_normalized_crlf_does_not_invalidate_lock(tmp_path):
     for name in FROZEN_SHA256:
         dest = tmp_path / name
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes((ROOT / name).read_bytes().replace(b"\n", b"\r\n"))
+        dest.write_bytes((ROOT / name).read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
     assert len(load_frozen_suite(tmp_path)[0]) == 11
 
 

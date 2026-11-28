@@ -31,7 +31,7 @@ class PosthocAuditTests(unittest.TestCase):
 
     def test_pinned_source_and_posthoc_provenance(self):
         self.assertEqual(self.review['status'], 'posthoc-not-a-frozen-first-attempt-metric')
-        self.assertEqual(h.sha256(h.SUITE), self.review['suite_sha256'])
+        self.assertEqual(a.frozen_suite_sha256(h.SUITE), self.review['suite_sha256'])
         self.assertEqual(len(self.review['items']), 12)
 
     def test_relabel_scalar_h03(self):

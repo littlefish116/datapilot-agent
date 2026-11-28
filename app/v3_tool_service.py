@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any, Callable, Mapping
 
 from pydantic import ValidationError
+from app.v31a_contracts import valid_sql_execution, valid_report_result
 
 from app.sql_tools import REPORTS, run_report as existing_report_runner
 from app.v2_runtime import run_v2_query
@@ -107,7 +108,8 @@ class V3ToolService:
             if (not isinstance(execution, dict)
                     or execution.get("status") != "ok"
                     or not isinstance(execution.get("rows"), list)
-                    or not isinstance(execution.get("columns"), list)):
+                    or not isinstance(execution.get("columns"), list)
+                    or not valid_sql_execution(execution)):
                 return _failure(tool, "invalid_sql_result", "SQL 查询执行结果格式错误", evidence=evidence)
             if status == "ok" and execution.get("truncated"):
                 return _failure(tool, "invalid_sql_result", "SQL 查询截断状态不一致", evidence=evidence)
@@ -150,7 +152,8 @@ class V3ToolService:
                 or raw.get("report_id") != report_id
                 or not isinstance(raw.get("rows"), list)
                 or not isinstance(raw.get("truncated"), bool)
-                or raw.get("returned_rows") != len(raw["rows"])):
+                or raw.get("returned_rows") != len(raw["rows"])
+                or not valid_report_result(raw)):
             return _failure(tool, "invalid_report_result", "业务报表返回格式错误")
         status = "partial" if raw["truncated"] else "ok"
         return _result(
