@@ -1,4 +1,4 @@
-# DataPilot V3.0.0 RC — 完整集成评测与路由回归报告
+# DataPilot V3.0.0 — 完整集成评测与路由回归报告
 
 **测试日期：** 2026-11-28
 
@@ -6,7 +6,7 @@
 
 **工作分支：** `feat/v3-multi-tool-agent`
 
-**先前已推送的基础提交：** `034defd19323982f421f70eebd642a507925326e`；后续 V3.3B、综合评测、V3.5 和 V3.5.1 变更运行于 Windows 工作区，不能把此 SHA 当作最终验收代码版本
+**Code provenance:** V3 code and evaluations were committed at 088f9f0; final release revision is identified by the v3.0.0 tag.
 
 **模型：** `deepseek-chat`；综合评测中 **SQL 自动修复关闭**
 

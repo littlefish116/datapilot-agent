@@ -1,6 +1,6 @@
 # DataPilot
 
-**基于 Olist 历史电商数据的多工具分析 Agent｜v3.0.0 Release Candidate**
+**基于 Olist 历史电商数据的多工具分析 Agent｜v3.0.0**
 
 DataPilot 是一个本地数据科学与 Agent 工程项目：从 Olist 原始 CSV 构建 SQLite 数据库，产出固定业务报表，训练 HGB 订单延期风险评分模型，并通过 DeepSeek + LangGraph 将 **固定报表、受限 Text-to-SQL 和单笔风险评分**集成到多轮自然语言问答中。V3 提供独立的本地 Web Workbench。
 

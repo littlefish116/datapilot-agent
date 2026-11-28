@@ -1,8 +1,8 @@
-# DataPilot v3.0.0 — Release Notes（候选稿，尚未发布）
+# DataPilot v3.0.0 - Release Notes
 
 **目标版本：** `v3.0.0`
 
-**发布日期：** 待 Git 标签及 GitHub Release 实际创建后填写
+**Release date:** See the GitHub Release publication timestamp.
 
 **项目定位：** 本地运行的历史 Olist 电商分析与教学/求职演示 Agent，**非生产风控系统**。
 
