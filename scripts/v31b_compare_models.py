@@ -11,7 +11,7 @@ Examples:
 from __future__ import annotations
 
 import argparse
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 import math
@@ -236,10 +236,10 @@ def synthetic_fixture() -> pd.DataFrame:
     ):
         period = 100 if group == "train" else (31 if group in ("validation", "test") else 20)
         for i in range(n):
-            day = start + pd.Timedelta(days=i % period)
+            day = start + timedelta(days=int(i % period))
             delay = 7 + (i % 11)
-            promised = day + pd.Timedelta(days=11 + (i % 3))
-            delivered = day + pd.Timedelta(days=delay)
+            promised = day + timedelta(days=int(11 + (i % 3)))
+            delivered = day + timedelta(days=int(delay))
             records.append({
                 "order_id": f"{group}_{i}",
                 "order_purchase_timestamp": day.strftime("%Y-%m-%d"),
