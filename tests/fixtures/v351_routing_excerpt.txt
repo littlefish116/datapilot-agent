@@ -1,0 +1,12 @@
+from app.v3_route_guard import reject_raw_identifier_export, extract_complete_prediction_features
+
+
+def decide_tool(question, backend):
+    early_rejection = reject_raw_identifier_export(question)
+    if early_rejection is not None:
+        return {"status": "unsupported", "message": early_rejection,
+                "route_usage": None, "routing_ms": round((time.monotonic()-started)*1000, 2)}
+    try:
+        raw = backend.invoke([{"role": "system", "content": "stub"}])
+    except Exception:
+        pass

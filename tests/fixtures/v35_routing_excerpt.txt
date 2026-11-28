@@ -1,0 +1,12 @@
+from app.sql_tools import REPORTS
+
+
+只填用户明确提供的字段；缺失时可以传部分字段，预测工具会明确追问。切勿猜测缺失参数
+
+        return {"status": "error", "error": {"code": "invalid_question", "message": "问题不能为空或超过 2000 字"}, "route_usage": None}
+    try:
+        raw = backend.invoke(
+
+    except RoutingError:
+        return {"status": "error", "error": {"code": "invalid_routing_output", "message": "路由模型未返回受支持的工具选择"}, "route_usage": raw.get("usage")}
+    return {**parsed, "route_usage": raw.get("usage"), "routing_ms": round((time.monotonic()-started)*1000, 2)}
